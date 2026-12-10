@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陈默 · 数据分析师｜SQL · Power BI · Python</title>
+<meta name="description" content="数据分析师作品集：脏数据清洗、指标口径对齐、Chat-BI 评测集、运营周报自动化与 GMV 异常下钻五个完整案例。">
+<meta name="author" content="陈默"><!-- 待替换：真实姓名 -->
+<meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="陈默 · 数据分析师">
+<meta property="og:description" content="把口径混乱的脏数据，变成老板敢拿去开会的一个数。">
+<meta property="og:locale" content="zh_CN">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F4FD8'/%3E%3Cpath d='M9 22V10m7 12V10m7 12V10' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<script>
+/* 在渲染前确定主题与 JS 标记，避免首屏闪烁 */
+(function () {
+  var d = document.documentElement;
+  d.classList.add("js");
+  try {
+    var t = localStorage.getItem("pf-theme");
+    if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
+
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-txt">陈默</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#about">关于</a>
+      <a href="#skills">技能</a>
+      <a href="#work">项目</a>
+      <a href="#path">经历</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <div class="topbar-act">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深色模式" title="切换深色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+        </svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap" id="top">
+    <p class="eyebrow reveal" data-todo="定位一句话，可改成你的目标岗位"><span class="dot"></span>数据分析师 · SQL / Power BI / Python</p>
+
+    <h1 class="reveal">陈默<span class="h1-sub">把口径混乱的脏数据，<br class="br-m">变成老板敢拿去开会的一个数。</span></h1>
+    <!-- 待替换：姓名 -->
+
+    <p class="lede reveal">
+      20 个城市、5 套不统一的表头、6 种日期格式、万千条缺失值——
+      我做的第一件事通常不是写代码，而是先问清楚<em>这个字段到底在数什么</em>。
+    </p>
+
+    <div class="cta reveal">
+      <a class="btn btn-primary" href="#work">看 5 个完整案例</a>
+      <a class="btn" href="#contact">联系我</a>
+    </div>
+
+    <ul class="proof reveal" aria-label="关键数字">
+      <li><b>5</b><span>端到端案例</span></li>
+      <li><b>20</b><span>城市脏数据源</span></li>
+      <li><b>41,600</b><span>条订单记录</span></li>
+      <li><b>10</b><span>条 Golden SQL</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ 01 关于 ============ -->
+  <section class="sec wrap" id="about">
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2>关于我</h2>
+    </div>
+
+    <div class="prose">
+      <p class="reveal">
+        我做的事说到底是同一件：<strong>在一个数字被拿去开会之前，先确认它没算错。</strong>
+        这听起来像常识，但在我处理过的表里，同一个业务问题经常能算出三个人数。
+      </p>
+      <p class="reveal">
+        比如「过去一年发生过逾期的客户」，用 <code>loan_status = '逾期'</code> 得到 80 人，
+        用 <code>days_overdue &gt; 0</code> 得到 134 人，而按逾期事件开始日落在近一年来算，答案是 300 人。
+        三个数字背后是三套口径，谁也说不清哪个"错"，但拿错的那个去做催收名单，
+        会有 220 个已经还清的人被反复打电话。
+      </p>
+      <p class="reveal">
+        技术上我不追求炫技：SQL 写得动窗口函数和 CTE，Python 用 pandas 洗数据和合并，
+        Power BI 出看板，足够交付。我更在意的是可复核——每一条结论后面都要能指回一句 SQL。
+      </p>
+      <p class="reveal">
+        我也把 AI 当一个手很快、但需要人复核的实习生用：让它写第一版，我来挑错。
+        「0 元回收被当成缺失值填成均值」那个坑，就是我自己看出来的。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 02 技能 ============ -->
+  <section class="sec wrap" id="skills">
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2>技能</h2>
+      <p class="sec-note">只列能被当场考的东西。<!-- 待替换：按你的实际能力增删 --></p>
+    </div>
+
+    <div class="skill-grid">
+      <article class="skill-card reveal">
+        <h3>SQL 与数据建模</h3>
+        <ul>
+          <li>窗口函数定位「最近 3 个月」这类时间窗</li>
+          <li>CTE 拆解多层口径，避免嵌套地狱</li>
+          <li>多表 JOIN 与行数膨胀识别</li>
+          <li>DuckDB / SQLite / MySQL 方言切换</li>
+        </ul>
+      </article>
+
+      <article class="skill-card reveal">
+        <h3>BI 与可视化</h3>
+        <ul>
+          <li>Power BI：Power Query 清洗、数据模型</li>
+          <li>DAX 时间智能（环比、同比、累计）</li>
+          <li>Excel 透视表与多 sheet 报表模板</li>
+          <li>看板信息层级与异常标注</li>
+        </ul>
+      </article>
+
+      <article class="skill-card reveal">
+        <h3>Python 数据处理</h3>
+        <ul>
+          <li>pandas 清洗、合并、按维度 groupby 下钻</li>
+          <li>openpyxl / xlsxwriter 生成交付级 Excel</li>
+          <li>可复现脚本：固定种子、一键重跑</li>
+          <li>自动化取数 → 计算 → 出表链路</li>
+        </ul>
+      </article>
+
+      <article class="skill-card reveal">
+        <h3>数据质量与评测</h3>
+        <ul>
+          <li>Golden SQL 编写与标准答案管理</li>
+          <li>Chat-BI Bad Case 归因（Schema Linking / 语义歧义）</li>
+          <li>缺失值与异常值的业务含义判断</li>
+          <li>口径文档化，减少跨部门扯皮</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="chip-row reveal" aria-label="工具">
+      <span class="chip">SQL</span>
+      <span class="chip">Power BI</span>
+      <span class="chip">DAX</span>
+      <span class="chip">Python</span>
+      <span class="chip">pandas</span>
+      <span class="chip">DuckDB</span>
+      <span class="chip">SQLite</span>
+      <span class="chip">Excel</span>
+      <span class="chip">Git</span>
+    </div>
+  </section>
+
+  <!-- ============ 03 项目 ============ -->
+  <section class="sec wrap" id="work">
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2>项目案例</h2>
+      <p class="sec-note">五个案例都有一套可复现的虚构数据集支撑，数字可核对。</p>
+    </div>
+
+    <div class="work-list">
+
+      <article class="work reveal">
+        <div class="work-head">
+          <h3>20 个城市的脏数据，洗成一张能用的大表</h3>
+          <p class="work-meta"><span>数据清洗</span><span>20 城市 / 3,300 行</span></p>
+        </div>
+        <p class="work-body">
+          各城市回收站导出的 Excel 表头完全不统一（有的叫「回收金额」，有的叫「结算额」），
+          夹杂合并单元格、6 种日期格式和 6 种缺失占位符。我写了一套自动识表头 + 归一化的清洗脚本，
+          再交 Power BI 做多维看板。
+        </p>
+        <p class="work-find">
+          <b>关键判断：</b>清洗跑通后我发现总金额比预期高了 1,404 万——
+          AI 那版把「0 元回收」当成缺失值填了均值。但二手回收里 0 元是合法业务（报废赠送、环保回收），
+          60 条记录被我改回原值，虚增部分修正为 <span class="mono">1,404 万 / +1.92%</span>。
+        </p>
+        <ul class="stat-row">
+          <li><b>5</b> 套表头变体</li>
+          <li><b>60</b> 条真实 0 元</li>
+          <li><b>+1.92%</b> 被修正的虚增</li>
+        </ul>
+        <details class="work-more">
+          <summary>做法与产出</summary>
+          <div class="work-detail">
+            <p><b>做法：</b>先按前 8 行扫描识别表头起始行与表头行数（兼容单行 / 两行合并 / 上方带标题行），
+            再做列名映射到统一 schema；日期统一解析；金额字段区分「真实 0」与「缺失」两种语义。</p>
+            <p><b>产出：</b>可复现的清洗脚本（<code>--mode bad</code> 与 <code>--mode fixed</code> 两版可直接 diff）、
+            标准宽表 CSV、Power BI 数据模型。</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="work reveal">
+        <div class="work-head">
+          <h3>同一个问题，三种口径算出三个人数</h3>
+          <p class="work-meta"><span>指标口径</span><span>5 表 / 10.1 万流水</span></p>
+        </div>
+        <p class="work-body">
+          需求是「过去一年发生过逾期的客户，其最近 3 个月的交易活跃度」。
+          难点不在 SQL 语法，在于「发生过逾期」这五个字到底怎么定义。
+        </p>
+        <p class="work-find">
+          <b>交叉验证：</b>我让 AI 先出初稿，再用另一版 Prompt 做代码审查（LEFT JOIN 会不会导致行数膨胀？
+          窗口函数的 PARTITION BY 对不对？），最后抽 10 个用户 ID 手写极简查询做小样本比对。
+          <br>结论：<span class="mono">80 / 134 / 300</span> 三种口径，正确的那条会漏掉 220 个已结清的人。
+        </p>
+        <ul class="stat-row">
+          <li><b>80</b> 当前仍逾期</li>
+          <li><b>31%</b> 其活跃度只有正常人比例</li>
+          <li><b>84%</b> 历史已结清者已恢复</li>
+        </ul>
+        <details class="work-more">
+          <summary>为什么分层比合并更重要</summary>
+          <div class="work-detail">
+            <p>把 300 人混在一起算，人均 18.07 笔，只能得出「活跃度低 30%」这种没用的结论。
+            分层之后才看得见真正的问题：当前仍逾期的 80 人近 3 个月人均
+            <span class="mono">7.96</span> 笔（正常人 <span class="mono">25.74</span>），
+            而历史已结清的 220 人已回到 <span class="mono">21.75</span> 笔。
+            催收资源该投向谁，一目了然。</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="work reveal">
+        <div class="work-head">
+          <h3>给 Chat-BI 建一套 Bad Case 评测集</h3>
+          <p class="work-meta"><span>模型评测</span><span>5 表 / 41,600 订单</span></p>
+        </div>
+        <p class="work-body">
+          数据中台上线了 Text-to-SQL 的 Chat-BI，业务方偶尔反馈「AI 查出来的数不对」。
+          我的任务不是改模型，而是找出它在哪儿犯蠢，并且说清楚该怎么修。
+        </p>
+        <p class="work-find">
+          <b>做法：</b>先写 10 条「绝对正确」的 Golden SQL 当标准答案，
+          再用口语化、同义词、多表关联三种方式反复提问，把错误结果收集起来归因。
+          <br>典型错法：把 <code>user_id</code> 和 <code>order_id</code> 弄混（Schema Linking 错），
+          以及遇到「最近」不知道是 7 天还是 30 天（语义歧义）。
+        </p>
+        <ul class="stat-row">
+          <li><b>10</b> 条 Golden SQL</li>
+          <li><b>263 vs 465</b> 客单价被 JOIN 膨胀算错</li>
+          <li><b>-43%</b> 单条查询的偏差幅度</li>
+        </ul>
+        <details class="work-more">
+          <summary>最典型的一个坑</summary>
+          <div class="work-detail">
+            <p>算客单价时 JOIN 了订单明细表，分母从「订单数」变成了「明细行数」：
+            <code>SUM(pay_amount) / COUNT(*)</code> 得到 <span class="mono">263.65</span>，
+            正确值 <span class="mono">464.85</span>，少了 43%。
+            这条被写进了评测报告，直接对应一条 Prompt 修复建议。</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="work reveal">
+        <div class="work-head">
+          <h3>周报从半天压到十分钟，且不再漏指标</h3>
+          <p class="work-meta"><span>自动化</span><span>23 周 / 5 渠道 / 5 品类</span></p>
+        </div>
+        <p class="work-body">
+          每周一上午要给管理层发上周业务周报：核心指标涨跌、异常原因、下周建议。
+          原来的流程是拉数 → Excel 透视 → 手写文字，半天，且容易漏。
+        </p>
+        <p class="work-find">
+          <b>人脑该管的部分：</b>AI 生成了归因，其中一条建议「加大广告投放」——
+          但我在业务备注里写着「市场部 Q4 投放预算已用完」，这条被删掉，
+          换成了「优化详情页转化率」。这类现实约束，模型看不见。
+        </p>
+        <ul class="stat-row">
+          <li><b>23</b> 周历史数据</li>
+          <li><b>-2.2%</b> 整体看起来正常</li>
+          <li><b>-5.1%</b> 下钻才发现美妆在跌</li>
+        </ul>
+        <details class="work-more">
+          <summary>为什么必须下钻</summary>
+          <div class="work-detail">
+            <p>整体只跌 2.2%，看起来像正常波动。但按品类拆开，美妆个护的转化率单周掉了 5.1%——
+            这个幅度不是噪声。周报的价值不在于罗列数字，而在于<b>把「看起来没事」拆成「哪里有事」</b>。</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="work reveal">
+        <div class="work-head">
+          <h3>GMV 一天跌 20%，30 分钟定位到具体型号</h3>
+          <p class="work-meta"><span>异常下钻</span><span>2 天 / 9,658 条明细</span></p>
+        </div>
+        <p class="work-body">
+          周五下午，老板在群里问：昨天 GMV 为什么跌了 20%？数据有几百个维度，一个个写 SQL 拆来不及。
+        </p>
+        <p class="work-find">
+          <b>路径：</b>先按渠道、地区、品类三路 groupby 对比，
+          发现渠道维度全都在跌（说明不是渠道问题），再按地区下钻锁定华南，
+          最后按型号下钻锁定单一机型。查退款率 → 问客服主管 → 确认是电池故障引发的集中退货。
+        </p>
+        <ul class="stat-row">
+          <li><b>-19.1%</b> 整体跌幅</li>
+          <li><b>-45.3%</b> 华南地区</li>
+          <li><b>-85.6%</b> 涉事机型</li>
+        </ul>
+        <details class="work-more">
+          <summary>这一步 AI 替不了</summary>
+          <div class="work-detail">
+            <p>AI 能把三个维度跑完，但「去问客服主管」这一步不能。
+            数据只能告诉你哪里跌了，<b>为什么跌</b>往往在数据外面。
+            这也是我在这个岗位上的判断：工具负责缩小范围，人负责最后一步。</p>
+          </div>
+        </details>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ 04 经历与教育 ============ -->
+  <section class="sec wrap" id="path">
+    <div class="sec-head">
+      <span class="num">04</span>
+      <h2>经历与教育</h2>
+      <p class="sec-note">以下为占位内容，请替换为你的真实履历。<!-- 待替换 --></p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal" data-todo="替换为真实工作经历">
+        <div class="tl-date">2024.07 — 至今</div>
+        <div class="tl-body">
+          <h3>数据分析 / 数据运营</h3>
+          <p class="tl-org">某互联网公司<!-- 待替换 --></p>
+          <p>负责业务指标体系维护、周报自动化与异常排查；主导 Chat-BI 评测集搭建，
+          沉淀 10 条 Golden SQL 与一份语料优化建议。</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" data-todo="替换为真实工作经历">
+        <div class="tl-date">2021.07 — 2024.06</div>
+        <div class="tl-body">
+          <h3>综合柜员 / 运营主管</h3>
+          <p class="tl-org">某商业银行<!-- 待替换 --></p>
+          <p>三年一线业务经验，熟悉信贷、逾期与账务口径；
+          这段经历让我对「钱不能算错一分」有近乎偏执的敏感度。</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" data-todo="替换为真实教育背景">
+        <div class="tl-date">2017.09 — 2021.06</div>
+        <div class="tl-body">
+          <h3>本科 · 待替换专业</h3>
+          <p class="tl-org">某大学<!-- 待替换 --></p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" data-todo="替换为真实证书，没有就删掉这条">
+        <div class="tl-date">证书</div>
+        <div class="tl-body">
+          <h3>待替换</h3>
+          <p class="tl-org">如 Google Data Analytics、CDA、软考等</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 联系 ============ -->
+  <section class="sec wrap" id="contact">
+    <div class="sec-head">
+      <span class="num">05</span>
+      <h2>联系</h2>
+    </div>
+
+    <p class="lede reveal">目前在找工作，也在接数据清洗、看板搭建、SQL 口径梳理的活。</p>
+
+    <div class="contact-grid">
+      <a class="contact-card reveal" href="mailto:chenmo@example.com"><!-- 待替换：邮箱 -->
+        <span class="cc-label">邮箱</span>
+        <span class="cc-val">chenmo@example.com</span>
+        <span class="cc-go" aria-hidden="true">→</span>
+      </a>
+
+      <a class="contact-card reveal" href="https://github.com/your-github" target="_blank" rel="noopener"><!-- 待替换：GitHub -->
+        <span class="cc-label">GitHub</span>
+        <span class="cc-val">github.com/your-github</span>
+        <span class="cc-go" aria-hidden="true">→</span>
+      </a>
+
+      <a class="contact-card reveal" href="#contact"><!-- 待替换：简历 PDF 链接 -->
+        <span class="cc-label">简历</span>
+        <span class="cc-val">下载 PDF（待上传）</span>
+        <span class="cc-go" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot wrap">
+  <p>© <span id="year">2026</span> 陈默<!-- 待替换：姓名 --> · 本站为单文件静态站点，部署于 GitHub Pages</p>
+  <p class="foot-sub">案例数据均为虚构，用于展示方法论，不涉及任何真实企业信息。</p>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
