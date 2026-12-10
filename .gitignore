@@ -5,3 +5,4 @@ node_modules/
 .chk/
 .edge-profile/
 *.png.tmp
+_templates/
