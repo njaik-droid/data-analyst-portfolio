@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| **在线访问** | <!-- AUTO:URL --> _部署后填写_ |
-| **仓库** | <!-- AUTO:REPO --> _部署后填写_ |
+| **在线访问** | <https://njaik-droid.github.io/data-analyst-portfolio/> |
+| **仓库** | <https://github.com/njaik-droid/data-analyst-portfolio> |
 | **技术栈** | 原生 HTML / CSS / JavaScript，零构建、零依赖、零外部请求 |
 
 ---
@@ -91,7 +91,27 @@ npx serve .
 
 ## 部署到 GitHub Pages
 
-仓库已包含 `.nojekyll`（避免 GitHub 用 Jekyll 处理时的路径问题），推上去即可。
+**线上状态：已部署并验证**（HTTP 200，CSS / JS 资源均正常加载）。
+
+| 项目 | 值 |
+|---|---|
+| 线上地址 | <https://njaik-droid.github.io/data-analyst-portfolio/> |
+| 仓库地址 | <https://github.com/njaik-droid/data-analyst-portfolio> |
+| Pages 来源 | `main` 分支 / 根目录（`/`） |
+
+仓库已包含 `.nojekyll`，跳过 Jekyll 处理，静态文件按原路径直出。
+
+### 修改后如何重新部署
+
+本地改完文件后提交并推送即可，Pages 会自动重新构建（约 1 分钟）：
+
+```bash
+git add -A
+git commit -m "update: 更新内容"
+git push
+```
+
+### 从零复刻到自己的账号
 
 ```bash
 git init
@@ -102,9 +122,7 @@ git remote add origin https://github.com/<你的用户名>/data-analyst-portfoli
 git push -u origin main
 ```
 
-然后在仓库页面：**Settings → Pages → Source 选 `Deploy from a branch` → Branch 选 `main` / `root` → Save**。
-
-约 1 分钟后访问 `https://<你的用户名>.github.io/data-analyst-portfolio/`。
+然后在仓库页面：**Settings → Pages → Source 选 `Deploy from a branch` → Branch 选 `main` / `root` → Save**，约 1 分钟后访问 `https://<你的用户名>.github.io/data-analyst-portfolio/`。
 
 ---
 
