@@ -117,6 +117,8 @@ code {
   white-space: nowrap;
 }
 
+.tl-body code { white-space: normal; word-break: break-all; }
+
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 .skip {
