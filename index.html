@@ -70,7 +70,7 @@
     <h1 class="reveal">宰宇鹏<span class="h1-sub">把口径混乱的脏数据，<br class="br-m">变成老板敢拿去开会的一个数。</span></h1>
 
     <p class="lede reveal">
-      20 个城市、5 套不统一的表头、6 种日期格式、万千条缺失值——
+      20 个城市、6 套不统一的表头、6 种日期格式、万千条缺失值——
       我做的第一件事通常不是写代码，而是先问清楚<em>这个字段到底在数什么</em>。
     </p>
 
@@ -206,7 +206,7 @@
           60 条记录被我改回原值，虚增部分修正为 <span class="mono">1,404 万 / +1.92%</span>。
         </p>
         <ul class="stat-row">
-          <li><b>5</b> 套表头变体</li>
+          <li><b>6</b> 套表头变体</li>
           <li><b>60</b> 条真实 0 元</li>
           <li><b>+1.92%</b> 被修正的虚增</li>
         </ul>
@@ -271,16 +271,18 @@
         </p>
         <ul class="stat-row">
           <li><b>10</b> 条 Golden SQL</li>
-          <li><b>263 vs 465</b> 客单价被 JOIN 膨胀算错</li>
-          <li><b>-43%</b> 单条查询的偏差幅度</li>
+          <li><b>263 / 582 / 465</b> 同一个指标，三种算法</li>
+          <li><b>-43% / +25%</b> 两种错法，方向相反</li>
         </ul>
         <details class="work-more">
           <summary>最典型的一个坑</summary>
           <div class="work-detail">
-            <p>算客单价时 JOIN 了订单明细表，分母从「订单数」变成了「明细行数」：
-            <code>SUM(pay_amount) / COUNT(*)</code> 得到 <span class="mono">263.65</span>，
-            正确值 <span class="mono">464.85</span>，少了 43%。
-            这条被写进了评测报告，直接对应一条 Prompt 修复建议。</p>
+            <p>算客单价时 JOIN 了订单明细表：总额还是按订单算，分母却数成了明细行数，
+            得到 <span class="mono">263.65</span>，比正确值 <span class="mono">464.85</span> 少 43%。
+            反过来，让总额跟着 JOIN 一起膨胀、分母也跟着膨胀，又会虚高到
+            <span class="mono">582.14</span>——两种错法方向相反，但都能"看着像对的"。</p>
+            <p>所以评测报告里我把三条并排列出来，一条错法对应一条 Prompt 修复建议。
+            这也是我判断「AI 给的数对不对」的方式：不比对答案，先对齐分母。</p>
           </div>
         </details>
       </article>
@@ -301,14 +303,20 @@
         </p>
         <ul class="stat-row">
           <li><b>23</b> 周历史数据</li>
-          <li><b>-2.2%</b> 整体看起来正常</li>
-          <li><b>-5.1%</b> 下钻才发现美妆在跌</li>
+          <li><b>-2.2%</b> 整体转化率，像噪声</li>
+          <li><b>-5.1%</b> 美妆转化率，是整体的 2.3 倍</li>
         </ul>
         <details class="work-more">
           <summary>为什么必须下钻</summary>
           <div class="work-detail">
-            <p>整体只跌 2.2%，看起来像正常波动。但按品类拆开，美妆个护的转化率单周掉了 5.1%——
-            这个幅度不是噪声。周报的价值不在于罗列数字，而在于<b>把「看起来没事」拆成「哪里有事」</b>。</p>
+            <p>这一周整体转化率跌 2.2%、GMV 跌 4.7%，看上去像正常波动。拆到品类：
+            美妆个护的访客从 <span class="mono">105,914</span> 掉到 <span class="mono">101,107</span>（-4.5%），
+            转化率从 <span class="mono">5.12%</span> 掉到 <span class="mono">4.86%</span>（-5.1%），
+            两者相乘，GMV 直接跌 <span class="mono">9.6%</span>——是整体跌幅的两倍。而客单价几乎没动（196.90 → 196.37）。</p>
+            <p>周报的价值不在于罗列数字，而在于<b>把「看起来没事」拆成「哪里有事」</b>：
+            整体 -4.7% 里，美妆一个品类就贡献了大半，其余四个品类在 -5.5% ~ +2.4% 之间。
+            再翻业务备注才对上原因：那周竞品在抖音全线降价 15%，美妆精华被分流；
+            而 Q4 投放预算已用完，所以「加大投放」这条建议只能删掉。</p>
           </div>
         </details>
       </article>
@@ -334,6 +342,10 @@
         <details class="work-more">
           <summary>这一步 AI 替不了</summary>
           <div class="work-detail">
+            <p>涉事机型当天只卖出 <span class="mono">12</span> 台（前一日 <span class="mono">83</span> 台），
+            退款 <span class="mono">5</span> 笔、退款率 <span class="mono">41.7%</span>，
+            理由全部落在「电池鼓包/续航异常」和「机身发烫」上——数据能指到这一步，
+            但「是不是这批电池的问题」，还得问人。</p>
             <p>AI 能把三个维度跑完，但「去问客服主管」这一步不能。
             数据只能告诉你哪里跌了，<b>为什么跌</b>往往在数据外面。
             这也是我在这个岗位上的判断：工具负责缩小范围，人负责最后一步。</p>
