@@ -76,7 +76,7 @@
 
     <div class="cta reveal">
       <a class="btn btn-primary" href="#work">看 5 个完整案例</a>
-      <a class="btn" href="#contact">联系我</a>
+      <a class="btn" href="dashboard.html">打开案例一看板</a>
     </div>
 
     <ul class="proof reveal" aria-label="关键数字">
@@ -107,7 +107,8 @@
       </p>
       <p class="reveal">
         技术上我不追求炫技：SQL 写得动窗口函数和 CTE，Python 用 pandas 洗数据和合并，
-        Power BI 出看板，足够交付。我更在意的是可复核——每一条结论后面都要能指回一句 SQL。
+        看板我用 ECharts 从零写过（下面案例一那张可以直接点开），也用过 Power BI，够交付。
+        我更在意的是可复核——每一条结论后面都要能指回一句 SQL。
       </p>
       <p class="reveal">
         我也把 AI 当一个手很快、但需要人复核的实习生用：让它写第一版，我来挑错。
@@ -138,8 +139,8 @@
       <article class="skill-card reveal">
         <h3>BI 与可视化</h3>
         <ul>
-          <li>Power BI：Power Query 清洗、数据模型</li>
-          <li>DAX 时间智能（环比、同比、累计）</li>
+          <li>ECharts 交互看板：筛选联动、下钻、明暗主题</li>
+          <li>Power BI：Power Query 清洗、基础数据模型</li>
           <li>Excel 透视表与多 sheet 报表模板</li>
           <li>看板信息层级与异常标注</li>
         </ul>
@@ -168,8 +169,8 @@
 
     <div class="chip-row reveal" aria-label="工具">
       <span class="chip">SQL</span>
+      <span class="chip">ECharts</span>
       <span class="chip">Power BI</span>
-      <span class="chip">DAX</span>
       <span class="chip">Python</span>
       <span class="chip">pandas</span>
       <span class="chip">DuckDB</span>
@@ -184,7 +185,7 @@
     <div class="sec-head">
       <span class="num">03</span>
       <h2>项目案例</h2>
-      <p class="sec-note">五个案例都有一套可复现的虚构数据集支撑，数字可核对。</p>
+      <p class="sec-note">五个案例都有一套可复现的虚构数据集支撑，数字可核对；案例一的看板可以直接点开操作。</p>
     </div>
 
     <div class="work-list">
@@ -197,7 +198,7 @@
         <p class="work-body">
           各城市回收站导出的 Excel 表头完全不统一（有的叫「回收金额」，有的叫「结算额」），
           夹杂合并单元格、6 种日期格式和 6 种缺失占位符。我写了一套自动识表头 + 归一化的清洗脚本，
-          再交 Power BI 做多维看板。
+          再把它做成一张可筛选、可下钻的交互看板。
         </p>
         <p class="work-find">
           <b>关键判断：</b>清洗跑通后我发现总金额比预期高了 1,404 万——
@@ -215,7 +216,9 @@
             <p><b>做法：</b>先按前 8 行扫描识别表头起始行与表头行数（兼容单行 / 两行合并 / 上方带标题行），
             再做列名映射到统一 schema；日期统一解析；金额字段区分「真实 0」与「缺失」两种语义。</p>
             <p><b>产出：</b>可复现的清洗脚本（<code>--mode bad</code> 与 <code>--mode fixed</code> 两版可直接 diff）、
-            标准宽表 CSV、Power BI 数据模型。</p>
+            标准宽表 CSV、以及下面这张能真点开的看板。</p>
+            <p class="work-link"><a href="dashboard.html">打开交互看板 →</a>
+              <span class="mono">20 城 / 5 品类 / 11 个月，筛选联动，数字可回溯到宽表</span></p>
           </div>
         </details>
       </article>

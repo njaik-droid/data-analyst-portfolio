@@ -6,3 +6,4 @@ node_modules/
 .edge-profile/
 *.png.tmp
 _templates/
+_build/
